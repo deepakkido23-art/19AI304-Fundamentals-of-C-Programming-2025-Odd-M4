@@ -41,7 +41,49 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+int isLeapYear(int year) {
+    if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+int main() {
+    int day, month, year;
+    int maxDays;
+    printf("Enter date (DD/MM/YYYY): ");
+    if (scanf("%d/%d/%d", &day, &month, &year) != 3) {
+        printf("Invalid input format.\n");
+        return 1;
+    }
+    // Validate year and month
+    if (year < 1 || month < 1 || month > 12) {
+        printf("Invalid date.\n");
+        return 0;
+    }
+    // Determine maximum days in the given month
+    if (month == 1 || month == 3 || month == 5 || month == 7 ||
+        month == 8 || month == 10 || month == 12) {
+        maxDays = 31;
+    } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+        maxDays = 30;
+    } else {
+        // February
+        maxDays = isLeapYear(year) ? 29 : 28;
+    }
+    // Validate day
+    if (day < 1 || day > maxDays) {
+        printf("Invalid date.\n");
+    } else {
+        printf("Valid date.\n");
+    }
+    return 0;
+}
 # Output:
+<img width="343" height="60" alt="image" src="https://github.com/user-attachments/assets/81422996-7067-4c59-8c56-205514376f23" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +131,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Function declarations
+int max(int a, int b);
+int min(int a, int b);
+
+int main() {
+    int num1, num2;
+    printf("Enter two numbers: ");
+    if (scanf("%d %d", &num1, &num2) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+    int maximum = max(num1, num2);
+    int minimum = min(num1, num2);
+    printf("Maximum: %d\n", maximum);
+    printf("Minimum: %d\n", minimum);
+    return 0;
+}
+
+// Function to return the greater of two numbers
+int max(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+// Function to return the smaller of two numbers
+int min(int a, int b) {
+    return (a < b) ? a : b;
+}
 # Output:
+<img width="237" height="82" alt="image" src="https://github.com/user-attachments/assets/20d16c14-8095-41b3-b479-58888583a9d3" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +210,51 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+// Function declarations
+float celsiusToFahrenheit(float celsius);
+float fahrenheitToCelsius(float fahrenheit);
+
+int main() {
+    int choice;
+    float temp, converted;
+    printf("Temperature Conversion Menu:\n");
+    printf("1. Celsius to Fahrenheit\n");
+    printf("2. Fahrenheit to Celsius\n");
+    printf("Enter your choice (1 or 2): ");
+    if (scanf("%d", &choice) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+    if (choice == 1) {
+        printf("Enter temperature in Celsius: ");
+        scanf("%f", &temp);
+        converted = celsiusToFahrenheit(temp);
+        printf("%.2f°C = %.2f°F\n", temp, converted);
+    } else if (choice == 2) {
+        printf("Enter temperature in Fahrenheit: ");
+        scanf("%f", &temp);
+        converted = fahrenheitToCelsius(temp);
+        printf("%.2f°F = %.2f°C\n", temp, converted);
+    } else {
+        printf("Invalid choice.\n");
+    }
+    return 0;
+}
+
+// Convert Celsius to Fahrenheit: (C * 9/5) + 32
+float celsiusToFahrenheit(float celsius) {
+    return (celsius * 9.0f / 5.0f) + 32.0f;
+}
+
+// Convert Fahrenheit to Celsius: (F - 32) * 5/9
+float fahrenheitToCelsius(float fahrenheit) {
+    return (fahrenheit - 32.0f) * 5.0f / 9.0f;
+}
 # Output:
+<img width="331" height="163" alt="image" src="https://github.com/user-attachments/assets/2b89a82e-054b-4284-890f-7d4638fdc5f6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +302,56 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Parameterized function without return value
+void spiralPrint(int rows, int cols, int matrix[4][4]) {
+    int top = 0, bottom = rows - 1;
+    int left = 0, right = cols - 1;
+    printf("\nSpiral order traversal:\n");
+    while (top <= bottom && left <= right) {
+        // 1. Traverse left to right along the top row
+        for (int i = left; i <= right; i++) {
+            printf("%d ", matrix[top][i]);
+        }
+        top++;
+        // 2. Traverse top to bottom along the right column
+        for (int i = top; i <= bottom; i++) {
+            printf("%d ", matrix[i][right]);
+        }
+        right--;
+        // 3. Traverse right to left along the bottom row (if still within bounds)
+        if (top <= bottom) {
+            for (int i = right; i >= left; i--) {
+                printf("%d ", matrix[bottom][i]);
+            }
+            bottom--;
+        }
+        // 4. Traverse bottom to top along the left column (if still within bounds)
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--) {
+                printf("%d ", matrix[i][left]);
+            }
+            left++;
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    int matrix[4][4];
+    printf("Enter elements of the 4x4 matrix:\n");
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    spiralPrint(4, 4, matrix);
+    return 0;
+}
 # Output:
+<img width="382" height="233" alt="image" src="https://github.com/user-attachments/assets/9936fa08-5342-41c1-89fc-c0d133bf3f4c" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +386,45 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+// Parameterized function without return value
+void capitalizeEdgeChars(char str[]) {
+    int len = strlen(str);
+    if (len == 0) {
+        return;
+    }
+    for (int i = 0; i < len; i++) {
+        if (i == 0 || i == len - 1) {
+            // First and last characters of the string
+            str[i] = (char)toupper((unsigned char)str[i]);
+        } else if (str[i] == ' ') {
+            // Character before and after each space
+            if (i - 1 >= 0) {
+                str[i - 1] = (char)toupper((unsigned char)str[i - 1]);
+            }
+            if (i + 1 < len) {
+                str[i + 1] = (char)toupper((unsigned char)str[i + 1]);
+            }
+        }
+    }
+}
+
+int main() {
+    char str[200];
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    // Remove trailing newline if present
+    str[strcspn(str, "\n")] = '\0';
+    capitalizeEdgeChars(str);
+    printf("Converted string: %s\n", str);
+    return 0;
+}
 # Output:
+<img width="370" height="115" alt="image" src="https://github.com/user-attachments/assets/a3002b94-76ff-4587-9d7f-c4cc9c625b53" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
